@@ -1,75 +1,84 @@
 # 🛒 Grocery Product Recommendation System  
-**Optimizing Store Layout using Predictive Modeling and Basket Analysis**
+Predicting the next likely product in a customer’s basket using transactional data
 
 ---
 
 ## 🔍 Overview
 
-This project builds a machine learning model to **recommend the next most likely grocery product** in a shopping basket. It simulates a real-world use case of optimizing **store layout and promotions** using predictive analysis and NLP-style techniques applied to transactional grocery data.
+This project builds a machine learning model to predict the **next product a customer is likely to purchase** based on their current shopping basket.
+
+It simulates a real-world use case of improving **product recommendations, store layout, and customer experience** using data.
+
+---
+
+## 💡 Business Impact
+
+This project demonstrates how data can be used to:
+- Improve product recommendations  
+- Optimize store layout and product placement  
+- Enable better product bundling strategies  
+- Enhance customer experience through personalization  
 
 ---
 
 ## 🎯 Problem Statement
 
-Given a set of items in a customer’s shopping basket, can we **predict the next product** they are likely to buy?  
-This model helps optimize shelf layout, product bundling, and personalized recommendation systems.
+Given a set of items in a customer’s shopping basket, can we predict the **next likely product** they will buy?
 
 ---
 
-## 📂 Datasets
+## 📂 Dataset
 
-All datasets are provided as `.csv` files and divided into three parts:
-
-| Dataset | Description | Rows | Columns |
-|--------|-------------|------|---------|
-| `training_data.csv` | Items in a customer’s basket | 6749 | 19 |
-| `training_labels.csv` | Actual product purchased next | 6749 | 1 |
-| `test_data.csv` | Test basket (to predict next item) | 750 | 20 |
+| Dataset | Description |
+|--------|-------------|
+| `training_data.csv` | Items in a customer’s basket |
+| `training_labels.csv` | Actual next product purchased |
+| `test_data.csv` | Basket data for prediction |
 
 ---
 
-## 🧪 Step 1: Exploratory Data Analysis (EDA)
+## 🧪 Approach
 
-- ✅ Checked for null values
-- ✅ Flattened baskets into string format per row
-- ✅ Verified data shapes and basket consistency
-
----
-
-## 🔧 Step 2: Data Preparation & Feature Engineering
-
-- Used **CountVectorizer** from `sklearn` to treat each basket as a "document" and each product as a "word"
-- Created a **sparse feature matrix** with 136 unique products
-- Split training data into `train` and `validation` sets (80/20)
-- Converted all basket rows into feature vectors
+### 1. Exploratory Data Analysis (EDA)
+- Checked for missing values  
+- Analyzed basket structure  
+- Ensured data consistency  
 
 ---
 
-## 📊 Data Shape Summary
-
-| Dataset | Shape |
-|--------|-------|
-| `X_train_vec` | (5399, 136) |
-| `X_val_vec` | (1350, 136) |
-| `X_test_vec` | (750, 136) |
+### 2. Data Preparation & Feature Engineering
+- Converted baskets into text-like format  
+- Applied **CountVectorizer** (NLP-style approach)  
+- Created feature vectors for each basket  
 
 ---
 
-## 🧰 Tools & Libraries Used
-
-- Python (3.10+)
-- pandas, numpy
-- scikit-learn
-- matplotlib / seaborn (for EDA)
-- Jupyter Notebook
+### 3. Model Development
+- Transformed data into a machine learning-ready format  
+- Split dataset into training and validation sets  
+- Built a classification model to predict next product  
 
 ---
+
+## 📊 Tools & Technologies
+
+- Python  
+- pandas, numpy  
+- scikit-learn  
+- Jupyter Notebook  
+
+---
+
+## 🚀 Key Learnings
+
+- Importance of data cleaning and preprocessing  
+- Feature engineering for customer behavior  
+- Applying machine learning to real-world business problems  
+- Thinking beyond models — focusing on business value  
 
 ---
 
 ## 👩‍💻 Author
 
-Project by [Shalima Krishna] — Data Science Portfolio  
-*Created as part of a predictive analysis coursework to demonstrate classification, EDA, and vectorization techniques.*
-
-
+Shalima Krishna  
+Aspiring Data & Operations Analyst  
