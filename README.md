@@ -1,84 +1,72 @@
-# 🛒 Grocery Product Recommendation System  
-Predicting the next likely product in a customer’s basket using transactional data
+# 🛒 Grocery Product Recommendation (Learning Prototype)
+Predicting the next product in a customer's basket from transaction data
+
+> **Status: early learning prototype.** This was my first end-to-end machine learning project. The current models perform poorly (about 0.5% validation accuracy). I'm keeping it public because the mistakes taught me a lot. The "What I'd do differently" section shows how I would rebuild it.
 
 ---
 
-## 🔍 Overview
+## 🎯 Problem
 
-This project builds a machine learning model to predict the **next product a customer is likely to purchase** based on their current shopping basket.
-
-It simulates a real-world use case of improving **product recommendations, store layout, and customer experience** using data.
-
----
-
-## 💡 Business Impact
-
-This project demonstrates how data can be used to:
-- Improve product recommendations  
-- Optimize store layout and product placement  
-- Enable better product bundling strategies  
-- Enhance customer experience through personalization  
-
----
-
-## 🎯 Problem Statement
-
-Given a set of items in a customer’s shopping basket, can we predict the **next likely product** they will buy?
+Given the items already in a customer's basket, predict the **next product** they will buy. A retailer could use this kind of model for product recommendations, bundling or store layout. This project explores the problem; it does not deliver a working recommender.
 
 ---
 
 ## 📂 Dataset
 
-| Dataset | Description |
-|--------|-------------|
-| `training_data.csv` | Items in a customer’s basket |
-| `training_labels.csv` | Actual next product purchased |
-| `test_data.csv` | Basket data for prediction |
+| File | Description |
+|------|-------------|
+| `training_data.csv` | Items in each customer's basket |
+| `training_labels.csv` | The next product actually purchased |
+| `test_data.csv` | Baskets to predict for |
 
 ---
 
-## 🧪 Approach
+## 🧪 What I did
 
-### 1. Exploratory Data Analysis (EDA)
-- Checked for missing values  
-- Analyzed basket structure  
-- Ensured data consistency  
-
----
-
-### 2. Data Preparation & Feature Engineering
-- Converted baskets into text-like format  
-- Applied **CountVectorizer** (NLP-style approach)  
-- Created feature vectors for each basket  
+1. **Exploration:** checked for missing values, basket sizes and data consistency.
+2. **Features:** treated each basket as a "document" of product names and turned it into count vectors with scikit-learn's `CountVectorizer`.
+3. **Models:** split the data into training and validation sets, then tried classification models and regression models.
 
 ---
 
-### 3. Model Development
-- Transformed data into a machine learning-ready format  
-- Split dataset into training and validation sets  
-- Built a classification model to predict next product  
+## 📊 Results
+
+| Approach | Result on validation data |
+|----------|---------------------------|
+| Classification | About 0.5% accuracy |
+| Regression | R² close to 0 |
+
+**Why the results are poor:**
+- There are many possible products and only one correct answer per basket, so plain accuracy is a very hard target.
+- Regression doesn't suit this task: product labels are categories, not quantities.
+- I had no simple baseline to compare against, so I couldn't tell whether the model learned anything at all.
 
 ---
 
-## 📊 Tools & Technologies
+## 🔁 What I'd do differently
 
-- Python  
-- pandas, numpy  
-- scikit-learn  
-- Jupyter Notebook  
+- **Start with a baseline:** always recommend the most popular products, and measure everything against that.
+- **Use a ranking metric:** a top-5 hit rate ("is the true product among my 5 suggestions?") instead of plain accuracy.
+- **Try item-to-item methods:** products often bought together (association rules or co-occurrence counts) before heavier models.
+- **Check alignment:** make sure predictions and labels line up row by row before scoring.
 
 ---
 
-## 🚀 Key Learnings
+## 🛠️ Tools
 
-- Importance of data cleaning and preprocessing  
-- Feature engineering for customer behavior  
-- Applying machine learning to real-world business problems  
-- Thinking beyond models — focusing on business value  
+Python · pandas · NumPy · scikit-learn · Jupyter Notebook
+
+---
+
+## 🚀 Key learnings
+
+- Choose the evaluation metric before choosing the model.
+- Match the model type to the target: classification for categories, regression for quantities.
+- A baseline is what makes any result meaningful.
+- Documenting what didn't work is part of honest analysis.
 
 ---
 
 ## 👩‍💻 Author
 
-Shalima Krishna  
-Aspiring Data & Operations Analyst  
+Shalima Krishna · Aspiring Data & Operations Analyst · [LinkedIn](https://www.linkedin.com/in/shalima-krishna-chithra-krishnapillai)
